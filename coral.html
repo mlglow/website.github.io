@@ -71,6 +71,7 @@ const tags=(n,t,s)=>n==='star'?[...s.nodes.map((x,j)=>{const c=spot(j,s.nodes.le
 const all=[],MG=window.MG={still:matchMedia('(prefers-reduced-motion:reduce)').matches,fns:[],of:new Map(),toggle(){MG.still=!MG.still;tell()}};
 const tell=()=>{document.documentElement.classList.toggle('still',MG.still);document.querySelectorAll('.still-btn').forEach(b=>b.textContent=MG.still?'Play motion':'Pause motion');all.forEach(a=>a.wake());MG.fns.forEach(f=>f())};
 const cloud=viz=>{
+  const css=getComputedStyle(viz),DOT=css.getPropertyValue('--dot').trim()||'#fff',HI=css.getPropertyValue('--hi').trim()||'#ffdc4a';
   const cv=viz.querySelector('canvas'),cx=cv.getContext('2d'),cfg=JSON.parse(viz.dataset.cfg),stage=viz.closest('.stage'),cap=viz.querySelector('.cap');
   const s={nodes:cfg.nodes||[],core:cfg.core,active:0,from:0,energy:0};
   let name=cfg.shape,hover='',t=0,last=0,raf=0,mx=0,my=0,seen=false,key='',els=[],auto=!viz.closest('.run'),told=-1;
@@ -87,7 +88,7 @@ const cloud=viz=>{
     const cy=Math.cos(ry),sy=Math.sin(ry),cX=Math.cos(rx),sX=Math.sin(rx),pt=Math.max(1.1,z/150);
     const at=p=>{const x=p[0]*cy+p[2]*sy,q=p[2]*cy-p[0]*sy,y=p[1]*cX-q*sX,v=q*cX+p[1]*sX,k=3.6/(3.6-v);return[w/2+x*z*k,h/2+y*z*k,k,v]};
     for(let i=0;i<N;i++){const g=f(i,t,s),p=P[i],e=snap?1:.05+R[i]*.05;for(let j=0;j<3;j++)p[j]+=(g[j]-p[j])*e;p[3]=g[3];
-      const o=at(p),a=Math.max(.2,Math.min(1,.62+o[3]*.42));cx.globalAlpha=p[3]?Math.min(1,a+.3):a;cx.fillStyle=p[3]?'#ffdc4a':'#fff';cx.beginPath();cx.arc(o[0],o[1],pt*o[2]*(p[3]?1.7:1),0,TAU);cx.fill()}
+      const o=at(p),a=Math.max(.2,Math.min(1,.62+o[3]*.42));cx.globalAlpha=p[3]?Math.min(1,a+.3):a;cx.fillStyle=p[3]?HI:DOT;cx.beginPath();cx.arc(o[0],o[1],pt*o[2]*(p[3]?1.7:1),0,TAU);cx.fill()}
     const T=tags(n,t,s),k2=n+T.map(x=>n==='build'?'':x[0]).join();
     if(k2!==key){key=k2;els.forEach(x=>x.remove());els=T.map(x=>{const e=document.createElement('span');e.className='tag';e.append(x[0]);if(x[1]){const b=document.createElement('b');b.textContent=x[1];e.append(b)}viz.append(e);return e})}
     T.forEach((x,i)=>{const e=els[i],o=at([x[2],x[3],x[4]]);if(n==='build'&&e.textContent!==x[0])e.textContent=x[0];e.classList.toggle('on',x[5]);const hw=e.offsetWidth/2+6,eh=e.offsetHeight,X=Math.max(hw,Math.min(w-hw,o[0])),Y=Math.max(2,Math.min(h-eh-2,o[1]-(x[6]===null?eh/2:x[6]?eh:0)));e.style.transform=`translate(${X-hw+6}px,${Y}px)`});

@@ -84,10 +84,39 @@ footer{background:var(--ink);color:#cfd2ea;padding-block:52px;display:grid;gap:2
 .fit{display:flex;flex-wrap:wrap;gap:10px 32px;justify-content:space-between;margin-top:32px;padding-top:18px;border-top:1px solid #2338e033}.fit a{font-weight:600}
 @media(max-width:799px){#menu{display:block}#links{display:none;width:100%;flex-direction:column;align-items:flex-start;gap:4px;padding-bottom:20px}#links.open{display:flex}.win li{grid-template-columns:22px minmax(0,1fr)}.win li span{grid-column:2;margin-top:-8px}.tag{font-size:12px;padding:2px 8px}.tag b{margin-left:5px}}
 @media(min-width:800px){.cap{padding-inline:20px calc(var(--edge) + 130px);bottom:18px}}
-@media(min-width:640px){.parts,footer{grid-template-columns:repeat(2,minmax(0,1fr))}.team article:not(.plus){grid-template-columns:240px minmax(0,1fr);align-items:center}}
+@media(min-width:640px){.parts,footer{grid-template-columns:repeat(2,minmax(0,1fr))}.team article{grid-template-columns:240px minmax(0,1fr);align-items:center}}
 @media(min-width:800px){.how,.facts,.cases dl,.weeks ol{grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}.two,.call,.contact,.first-job{grid-template-columns:repeat(2,minmax(0,1fr));gap:56px;align-items:end}.contact,.first-job{align-items:start}
 .hero:not(.sub){grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;min-height:min(600px,calc(100vh - 76px));padding-bottom:0}.hero.home{min-height:min(720px,calc(100vh - 100px))}.hero .txt{padding-block:32px;position:relative;z-index:2}.hero>.viz{height:100%;min-height:440px;margin:0 calc(-1*var(--edge)) 0 0}.hero>.viz canvas{position:absolute;inset:0}
 .agents a{grid-template-columns:minmax(0,5fr) minmax(0,6fr) auto;align-items:center}.agents.posts a{grid-template-columns:minmax(0,5fr) minmax(0,5fr) 270px}.posts small{text-align:right}.std article{grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,4fr);gap:40px;align-items:center}
 .stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.stage .viz{order:2;height:100vh;margin:0 calc(-1*var(--edge)) 0 -60px;background:none}.stage .still-btn{bottom:20px}.say{position:relative;z-index:2}.say article{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-block:40px;scroll-margin:0}.say .first{min-height:calc(100vh - 76px)}.say ul{width:100%}}
-@media(min-width:960px){.con{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.con .viz{height:100%;min-height:440px}.con .viz canvas{position:absolute;inset:0}.split{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}.split .viz{height:540px}.team>div{grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:64px;align-items:center}footer{grid-template-columns:2fr 1.4fr 1fr 1.6fr}}
+@media(min-width:960px){.con{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.con .viz{height:100%;min-height:440px}.con .viz canvas{position:absolute;inset:0}.split{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}.split .viz{height:540px}footer{grid-template-columns:2fr 1.4fr 1fr 1.6fr}}
 @media(prefers-reduced-motion:reduce){.belt ul,.win li.now::before,.wire i::after{animation:none}.stage,.stage .viz{transition:none}}
+
+/* Cool white colours (chosen Dec 2026). Overrides the earlier blue look above. */
+:root{--pg:#ffffff;--sec:#f3f5fa;--line:#dfe3ee;--d:#2338e0;--accent:#2338e0;--btn:#2338e0;--btn-hover:#0b0d33;--callbg:#e6e9ff}
+.hero{background:#f3f5fa}.bar{background:#fff}
+.hero .con,.con{background:#0d1150}
+body{background:var(--pg)}
+.bar{background:var(--pg);color:var(--ink);border-bottom:1px solid var(--line)}
+.hero{background:var(--pg);color:var(--ink);--dot:var(--d);--hi:var(--accent)}
+.hero .txt>p,.hero .two p{color:var(--soft)}
+#menu{border-color:var(--ink)}
+#links a:not(.btn):hover,#links [aria-current]{text-decoration-color:var(--accent)!important}
+.btn{background:var(--btn);color:#fff}.btn:hover{background:var(--btn-hover)}
+.still-btn{color:var(--ink)}
+.navy,.deep{background:var(--sec);color:var(--ink);--dot:var(--d);--hi:var(--accent)}
+.navy .two>p,.deep .two>p,.parts p,.sw p,.team b{color:var(--soft)}
+.std article,.parts>div,.how li,.sw article,.else li,.say li{border-color:var(--line)}
+.sw span{color:var(--accent)}.sw .links a{color:var(--ink);text-decoration-color:var(--accent)}
+.agents a:hover{color:#fff}
+.hero .tabs button,.navy .tabs button,.deep .tabs button{border-color:var(--line)}
+.hero .tabs button:hover,.navy .tabs button:hover,.deep .tabs button:hover{border-color:var(--ink)}
+.hero .tabs [aria-pressed=true],.navy .tabs [aria-pressed=true],.deep .tabs [aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.wire span{color:#fff}.wire i{background:radial-gradient(circle,var(--d) 2px,transparent 2.6px) 0 50%/12px 14px repeat-x}
+.stage,.stage[data-s=connect],.stage[data-s=repair],.stage[data-s=run]{--now:var(--sec);color:var(--ink);--dot:var(--d);--hi:var(--accent)}
+.con{--dot:#fff;--hi:#ffdc4a;color:#fff}.con .still-btn{color:#fff}
+.call{background:var(--callbg)}
+.agents span,.say h1 a,.first-job .more a{text-decoration-color:var(--accent)}
+.parts>div:hover h3{color:var(--accent)}
+#askus{color:#fff}#askus .chips button{border-color:#8d99f5}#askus .chips button:hover{border-color:#fff}
+.con{box-shadow:0 0 0 1px var(--line),0 10px 30px #0b0d3314}
